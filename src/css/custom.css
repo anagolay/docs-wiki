@@ -1,0 +1,44 @@
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * Any CSS included here will be global. The classic template
+ * bundles Infima by default. Infima is a CSS framework designed to
+ * work well for content-centric websites.
+ */
+
+/* You can override the default Infima variables here. */
+:root {
+  --ifm-color-primary: #093954;
+  --ifm-color-primary-dark: #08334c;
+  --ifm-color-primary-darker: #083047;
+  --ifm-color-primary-darkest: #06283b;
+  --ifm-color-primary-light: #0a3f5c;
+  --ifm-color-primary-lighter: #0a4261;
+  --ifm-color-primary-lightest: #0c4a6d;
+
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+}
+
+/* For readability concerns, you should choose a lighter palette in dark mode. */
+[data-theme='dark'] {
+  --ifm-color-primary: #23acf6;
+  --ifm-color-primary-dark: #0aa1f3;
+  --ifm-color-primary-darker: #0998e5;
+  --ifm-color-primary-darkest: #087dbd;
+  --ifm-color-primary-light: #3eb6f7;
+  --ifm-color-primary-lighter: #4bbbf8;
+  --ifm-color-primary-lightest: #74cbf9;
+
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+table,
+tbody {
+  min-width: 100%;
+  table-layout: fixed;
+  overflow-wrap: break-word;
+  margin-bottom: var(--ifm-spacing-vertical);
+}

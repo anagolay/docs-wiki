@@ -1,16 +1,15 @@
 {
-  "cSpell.words": [
-    "anagolay",
-    "grammarly",
-    "sigs"
-  ],
-  "eslint.workingDirectories": ["code"],
-  "liveServer.settings.port": 5501,
+  "cSpell.words": ["anagolay", "grammarly", "Idiyanale", "Multiauthenitcation", "sigs"],
   "workbench.colorTheme": "Default Dark+",
+  "editor.formatOnSave": true,
   "[markdown]": {
     "editor.wordWrap": "wordWrapColumn",
     "editor.wordWrapColumn": 100,
-    "editor.quickSuggestions": true,
+    "editor.quickSuggestions": {
+      "comments": "on",
+      "strings": "on",
+      "other": "on"
+    },
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[json]": {

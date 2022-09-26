@@ -1,0 +1,5 @@
+public
+pnpm-lock.yaml
+.pnpm-store
+.docusaurus
+build
