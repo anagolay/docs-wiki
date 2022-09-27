@@ -54,17 +54,7 @@ upload-to-ipfs:
   stage: deploy
   before_script:
     - *install-ipfs-and-setup
-    - *install-pnpm
   script:
-    - set -e
-
-    # - pnpm install
-
-    # - echo 'Building ...'
-    # - pnpm build
-    - ls -la .
-    - ls -la ./build
-
     - echo "Uploading to IPFS ..."
     - IPFS_PIN=false ipfsCli add --pin --onlyCid build > DOCS_CID
     - echo "The Website is published with the CID:" && cat DOCS_CID
@@ -80,11 +70,7 @@ pages:
       artifacts: true
   cache: {}
   stage: deploy
-  before_script:
-    - *install-pnpm
   script:
-    # - pnpm install
-    # - pnpm build
     - mv build public
   artifacts:
     paths:
