@@ -14,6 +14,7 @@ const config = {
   onBrokenMarkdownLinks: 'warn',
   favicon: 'https://ipfs.anagolay.network/ipfs/QmQVnJYMMDwXo8MRpaMb998rV6bkYUX1brrpvCLwGVCzLS?filename=favicon.svg',
   trailingSlash: true,
+  scripts: [{ src: 'https://analytics.kelp.digital/js/plausible.js', defer: true, 'data-domain': 'anagolay.dev' }],
   presets: [
     [
       '@docusaurus/preset-classic',
