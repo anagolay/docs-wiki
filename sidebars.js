@@ -26,6 +26,17 @@ const sidebars = {
     },
     {
       type: 'category',
+      label: 'Core Features',
+      items: [
+        'anagolay/operation',
+        'anagolay/proof-of-existence',
+        'anagolay/workflow',
+        'anagolay/statement',
+        'anagolay/verification',
+      ],
+    },
+    {
+      type: 'category',
       label: 'Learn',
       collapsible: true,
       collapsed: true,
@@ -35,11 +46,6 @@ const sidebars = {
           type: 'category',
           label: 'About Token',
           items: ['anagolay/token/agy', 'anagolay/token/idi', 'anagolay/token/idi-metrics'],
-        },
-        {
-          type: 'category',
-          label: 'Features',
-          items: ['anagolay/operation', 'anagolay/proof-of-existence', 'anagolay/workflow', 'anagolay/statement'],
         },
         {
           type: 'category',

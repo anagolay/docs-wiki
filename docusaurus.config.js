@@ -15,6 +15,10 @@ const config = {
   favicon: 'https://ipfs.anagolay.network/ipfs/QmQVnJYMMDwXo8MRpaMb998rV6bkYUX1brrpvCLwGVCzLS?filename=favicon.svg',
   trailingSlash: true,
   scripts: [{ src: 'https://analytics.kelp.digital/js/plausible.js', defer: true, 'data-domain': 'anagolay.dev' }],
+  markdown: {
+    mermaid: true,
+  },
+  themes: ['@docusaurus/theme-mermaid'],
   presets: [
     [
       '@docusaurus/preset-classic',
@@ -166,6 +170,7 @@ const config = {
       prism: {
         theme: lightCodeTheme,
         darkTheme: darkCodeTheme,
+        additionalLanguages: ['rust'],
       },
     }),
 };
