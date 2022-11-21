@@ -9,11 +9,11 @@ We have decided that we will not change address encoding from the default settin
 
 Here are the defaults and some account settings:
 
-| Name                | Value |
-| ------------------- | ----- |
-| Existential deposit | 1 IDI |
-| Prefix              | 42    |
-| Decimals            | 12    |
+| Name                | Value    |
+| ------------------- | -------- |
+| Existential deposit | 0,01 IDI |
+| Prefix              | 42       |
+| Decimals            | 12       |
 
 ## How to create account?
 

@@ -202,6 +202,37 @@ On Anagolay network **ALL** properties that end with `id` are [Content Addresses
 
 All other properties are identifiers that need to be put in the respective context. For example the `sigKey` is the **URN** based identifier of the public key and its value is the PK fingerprint.
 
+## Integration with verification pallet
+
+At the moment the Statement is created, the Proofs contained in the Claim are verified against their `VerificationContext` to make sure the Claim is actually supported by valid proofs. If they are result of a Verification process, they were created on-chain and their id to use for the Claim must be retrieved by querying the `ProofIdsByVerificationContext` storage:
+
+```mermaid
+sequenceDiagram
+  title Statement creation
+
+  participant Alice
+
+  participant OnChain
+
+  activate OnChain
+  OnChain-->>Alice:VerificationSuccessful
+  activate Alice
+  deactivate OnChain
+
+  Alice->>OnChain: query ProofIdsByVerificationContext
+  OnChain-->>Alice: Vec<ProofId>
+  Alice->>Alice: create and sign the Claim using the ProofId
+  Alice->>OnChain: create_ownership()
+  deactivate Alice
+  activate OnChain
+
+
+  OnChain-->>Alice: OwnershipCreated
+  deactivate OnChain
+```
+
+On the contrary, if they where created off-chain (and stored using poe pallet `create_proof` extrinsic) their `VerificationContext` is `Unbounded` and this means that no validation is performed.
+
 ## Resources
 
 - [https://en.wikipedia.org/wiki/Proposition](https://en.wikipedia.org/wiki/Proposition)
