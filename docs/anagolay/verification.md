@@ -102,8 +102,15 @@ The runtime need to configure the verification pallet as follows:
 
     // The amount to reserve as registration fee
     const REGISTRATION_FEE: u128 = 1 * UNITS;
+    // The maximum number of accounts requesting verification of the same context
+    const MAX_REQUESTS_PER_CONTEXT: u32 = 1000;
   }
 ```
+
+There are two constants available for configuration:
+
+- `REGISTRATION_FEE`: allow to specify the bounty for invalidating a verification request. Should be high enough to motivate actors to look for invalid verification request, but not so high to discourage requesting verification
+- `MAX_REQUESTS_PER_CONTEXT`: allow more than one verification request per context which is useful in the scenario where a malicious actor controlling several accounts wants to prevent the rightful verification holder to request verification by doing it beforehand (even if the request fails) and saturating the requests-per-context buffer; should be high enough to discourage such attempt
 
 Also, the standard definitions to allow unsigned local transactions from off-chain worker must be present:
 
