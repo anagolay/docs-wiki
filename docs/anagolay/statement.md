@@ -1,6 +1,7 @@
 ---
 title: Statements
 description: Statement is a record that proves the truthfulness of the Claim using user's cryptographic Signatures.
+authors: [daniel, adriano]
 tags:
   - statement
   - anagolay

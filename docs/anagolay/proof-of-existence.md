@@ -1,6 +1,7 @@
 ---
 title: Proof of Existence
 description: Anagolay Proof is the set of Workflow output.
+authors: [daniel, adriano]
 tags:
   - proof
   - poe

@@ -1,9 +1,18 @@
+---
+title: Workflows - performance analysis
+description: Workflows generation retrospective and performance analysis. One of Anagolay strong points is the capability to generate code by combining Operations into a Workflow, given a manifest that is plain JSON.
+authors: [adriano]
+tags:
+  - process
+  - transparent
+  - evidence
+image: https://ipfs.anagolay.network/ipfs/bafybeih6hpvgetxd5uer6jv3ys3xtoyfrlk2x7okqmm6d4ci7dthigyvzm
+date: 2022-07-14
+---
+
 # Workflows generation: retrospective and performance analysis
 
-<sub><sup>Written by [Adriano Dalpane](https://github.com/digitalillusion)</sup></sup>
-
-
-![Workflows generation: retrospective and performance analysis](https://macula.kelp.digital/ipfs/bafkreiag5icpgurijecrksi4f3ajurbz4d5yzji363qn6ff5gpmvatf3ra)
+![Workflows generation: retrospective and performance analysis](https://ipfs.anagolay.network/ipfs/bafybeih6hpvgetxd5uer6jv3ys3xtoyfrlk2x7okqmm6d4ci7dthigyvzm)
 
 One of Anagolay strong points is the capability to generate code by combining Operations into a Workflow, given a manifest that is plain JSON.
 
@@ -13,6 +22,8 @@ This task is performed by the publish service through a template that, once fed 
 - WASM is a standard assembly format that can run in the browser, under nodejs, and potentially be integrated with other environments as well.
 
 In the following paragraphs, I will go through the different phases of implementation of the Workflow generation, outlining the difficulties I faced and the search for performance improvements. I believe my experience could be useful for many (or at least interesting for some).
+
+<!--truncate-->
 
 ## How it all started
 
@@ -35,21 +46,17 @@ Implementing all the above criteria appeared to be a real challenge, pushing the
 The first problem I focused on was sharing objects between the Javascript interpreter memory and the WASM memory. The thing is that once a WASM method returns, its memory is deallocated, so **WASM cannot return references to locally created objects** because such references would be invalid once Javascript tries to access them. It is, though, possible to maintain those references if they belong to a “registry” object which has a WASM-bound implementation instantiated in the scope of Javascript, like in [the Rust WASM tutorial](https://rustwasm.github.io/docs/book/game-of-life/testing.html). On the other hand, a common approach is to deserialize the input of the WASM functions and serialize their output, since, aside from the cost of the procedure, the transfer across the boundary is very performant. So these were my considerations:
 
 - Registry approach:
-    - PROS: no performance loss due to serialization since it’s possible to return references to WASM memory
-    - CONS: the Javascript code looks cumbersome since everything must pass through this registry. All Operations have a dependency on this central entry point, which complicates the compilation to WASM. This is what I thought it would look like to invoke an Operation:
-    
-    ```rust
-    let opOutput = Anagolay.runOperation('op_cid', inputs, config)
-    ```
-    
+  - PROS: no performance loss due to serialization since it’s possible to return references to WASM memory
+  - CONS: the Javascript code looks cumbersome since everything must pass through this registry. All Operations have a dependency on this central entry point, which complicates the compilation to WASM. This is what I thought it would look like to invoke an Operation:
+  ```rust
+  let opOutput = Anagolay.runOperation('op_cid', inputs, config)
+  ```
 - **Serialization/Deserialization, the chosen approach:**
-    - PROS*:* the js code is sleek and every Operation is completely independent of the others
-    
-    ```rust
-    let opOutput = op_cid(inputs, config)
-    ```
-    
-    - CON: there was a huge overhead in method calls, dependent on the performance of the `serde-serialize` feature of `wasm-bindgen`, which serializes to JSON.
+  - PROS*:* the js code is sleek and every Operation is completely independent of the others
+  ```rust
+  let opOutput = op_cid(inputs, config)
+  ```
+  - CON: there was a huge overhead in method calls, dependent on the performance of the `serde-serialize` feature of `wasm-bindgen`, which serializes to JSON.
 
 ## Introducing near-to-memory serialization
 
@@ -57,8 +64,8 @@ Having tested quickly `[serde-wasm-bindgen](https://crates.io/crates/serde-wasm-
 
 `Uint8Array` can cross the WASM boundary with little overhead; therefore we required an Operation to produce an `OperationOutput` that provides two methods:
 
-- `as_input()` to be called whenever it must be given in input to another Operation since it will produce itself as `Uint8Array`. *This call is fast and occurs often, from one Operation to the other.*
-- `decode()` to be called to access the actual value in Javascript (a WASM-bound object or a primitive type). *This call has a performance impact and it’s intended just for the final result.*
+- `as_input()` to be called whenever it must be given in input to another Operation since it will produce itself as `Uint8Array`. _This call is fast and occurs often, from one Operation to the other._
+- `decode()` to be called to access the actual value in Javascript (a WASM-bound object or a primitive type). _This call has a performance impact and it’s intended just for the final result._
 
 This approach turned out to be **one** **order of magnitude faster than serializing to JSON** but introduced a lot of complications due to this `OperationOutput` dual representation.
 
@@ -103,9 +110,9 @@ impl MyOperationOutput {
 }
 ```
 
-Complexity was growing but it was an acceptable tradeoff to have such good performances: using this approach, **we could grind 16KB of data and get their CID in an astonishing 0.27ms from the WASM interface.** 
+Complexity was growing but it was an acceptable tradeoff to have such good performances: using this approach, **we could grind 16KB of data and get their CID in an astonishing 0.27ms from the WASM interface.**
 
-![original_workflow_benchmark](https://macula.kelp.digital/ipfs/bafkreiaddctk6puyk7ia7ifkociv2h27dcoxlc4ddvoe2xdpnev4pngx5q)
+![original_workflow_benchmark](../img/blog/original_workflow_benchmark.png)
 
 ## A side problem: manifest generation
 
@@ -183,7 +190,7 @@ pub async fn execute(
 ```rust
 #[wasm_bindgen(js_name=execute)]
 pub async fn wasm_execute(
-    operation_inputs: Vec<JsValue>, 
+    operation_inputs: Vec<JsValue>,
     config: Map
 ) -> Result<JsValue, JsValue> {
     // omitted code to deserialize input and config map
@@ -194,15 +201,15 @@ pub async fn wasm_execute(
 
 However, as had happened before, this approach (above in the graphs) proved to be much less performant than `bincode` implementation (below in the graphs). The loss was not negligible as the size of the input increased:
 
-![64KB of data](https://macula.kelp.digital/ipfs/bafkreiey3wrbfyxgqk64wxhfoizgrvcm4zot2l7wksjuo3cbgja64cs3zi)
+![64KB_of_data](../img/blog/64KB_of_data.png)
 
 64KB of data
 
-![800KB of data](https://macula.kelp.digital/ipfs/bafkreiagniqo2bqv7egqg4degwqhvptikqqt6aamoe3ub6dlh5fzgwokvy)
+![800KB of data](../img/blog/64KB_of_data.png)
 
 800KB of data
 
-This had actually to do with the way an array of bytes is treated by the serializer. Differently from `bincode` decoding, `**serde-wasm-bindgen` requires ownership of the value it’s deserializing**, which in turn means that the whole array was cloned just to be transformed from a `JsValue` into a `Vec<u8>` (aliased `Bytes`). But this can be done in a much more efficient way, retaining only the reference for the cast of `JsValue` to `UInt8Array`:
+This had actually to do with the way an array of bytes is treated by the serializer. Differently from `bincode` decoding, `**serde-wasm-bindgen` requires ownership of the value it’s deserializing\*\*, which in turn means that the whole array was cloned just to be transformed from a `JsValue` into a `Vec<u8>` (aliased `Bytes`). But this can be done in a much more efficient way, retaining only the reference for the cast of `JsValue` to `UInt8Array`:
 
 ```rust
 pub fn from_bytes(operation_input: &JsValue) -> Result<Bytes, JsValue> {
@@ -226,16 +233,15 @@ Both the WASM-bound structure and the asynchronous trait implementation expose o
 
 The generated code is meticulously tuned for performance, from the explicit `Bytes` deserialization described before, to the fact that only the last segment of the WASM-bound Workflow will spend time serializing the Workflow output; all these practices are reasoned by the considerations made previously.
 
-Wherever is possible, and most extensively as it can go, instead of calling `clone()` or `to_owned()` on values, they are wrapped into `**Rc` to reuse references**. The native code pushes it even further by returning a reference also in the Workflow output, and it’s up to the caller to decide whether to take ownership or not.
+Wherever is possible, and most extensively as it can go, instead of calling `clone()` or `to_owned()` on values, they are wrapped into `**Rc` to reuse references\*\*. The native code pushes it even further by returning a reference also in the Workflow output, and it’s up to the caller to decide whether to take ownership or not.
 
 All these final optimizations achieved in this latest Workflow (below in the graphs) allowed us to perform even a little better than the original `bincode` Workflow (above in the graphs):
 
-![original_and_improved_workflow_benchmark](https://macula.kelp.digital/ipfs/bafkreibapw7tyf3cjlzopqejv2ltqoigbs57iqxp4y2vf274ukvlgi6jxy)
+![original_and_improved_workflow_benchmark](../img/blog/original_and_improved_workflow_benchmark.png)
 
 ## Conclusion
 
-To sum up, this search for performance will make the difference when calling the WASM interface while dealing with an even higher amount of input data nearly real-time. Moreover, the possibility to call the same code from the native Rust interface as well greatly increases the versatility of the code written in the form of an Anagolay Workflow. 
-If you want to learn more about this implementation and Anagolay Workflows  -  join [our Discord server](https://discord.gg/75aseEyyvj) or follow our updates on [Twitter](https://twitter.com/AnagolayNet).
+To sum up, this search for performance will make the difference when calling the WASM interface while dealing with an even higher amount of input data nearly real-time. Moreover, the possibility to call the same code from the native Rust interface as well greatly increases the versatility of the code written in the form of an Anagolay Workflow.
+If you want to learn more about this implementation and Anagolay Workflows - join [our Discord server](https://discord.gg/75aseEyyvj) or follow our updates on [Twitter](https://twitter.com/AnagolayNet).
 
-
-<sub><sup>14.07.2022</sup></sup>
+<sub><sub>14.07.2022</sub></sub>

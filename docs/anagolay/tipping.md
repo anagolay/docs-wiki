@@ -1,6 +1,7 @@
 ---
 title: Tipping
 description: Tipping allows to create proof of ownership of domains and social accounts.
+authors: [daniel, adriano]
 tags:
   - tipping
   - community_support

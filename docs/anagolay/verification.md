@@ -1,6 +1,7 @@
 ---
 title: Verification
 description: Verification allows to create proof of ownership of domains and social accounts.
+authors: [daniel, adriano]
 tags:
   - verification
   - anagolay
@@ -16,7 +17,7 @@ tags:
 | Repository       | https://github.com/anagolay/anagolay-chain/tree/main/pallets/verification                    |
 | Pallet           | Yes                                                                                          |
 | License          | [Apache2](https://github.com/anagolay/anagolay-chain/blob/main/pallets/verification/LICENSE) |
-| Registration Fee | `1 IDI`                                                                                      |
+| Registration Fee | **1 IDI**                                                                                    |
 
 # Verification
 

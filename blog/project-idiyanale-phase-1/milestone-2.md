@@ -1,30 +1,26 @@
-Milestone 2 - Web3 Grant Program - Anagolay project Idiyanale phase 1
+---
+title: Idiyanale P1 - Milestone 2
+description: Web 3 foundation open grant programme delivery article for Milestone 2
+authors: [daniel, adriano]
+tags:
+  - web-3-foundation
+  - idiyanale
+  - grant
+image: https://ipfs.anagolay.network/ipfs/bafybeih6hpvgetxd5uer6jv3ys3xtoyfrlk2x7okqmm6d4ci7dthigyvzm
+date: 2022-05-30
+---
 
-> <i class="fa fa-info-circle" aria-hidden="true"></i>  This article is part of the Web3 Grant Program PR 719 deliverable.
-> 
-<sub><sup>Written by [Adriano Dalpane](https://github.com/digitalillusion) and [Daniel Maricic](https://woss.io/)</sup></sup>
-
-- [Overview](#overview)
-- [New operations](#new-operations)
-- [Workflow -- auditable, transparent, and trusted process](#workflow----auditable-transparent-and-trusted-process)
-  - [Workflow manifest](#workflow-manifest)
-  - [WASM bindings](#wasm-bindings)
-  - [Execution](#execution)
-- [Anagolay blockchain](#anagolay-blockchain)
-  - [Versioning](#versioning)
-- [Publish Service](#publish-service)
-- [Anagolay CLI](#anagolay-cli)
-- [Playground](#playground)
-- [Building the Operations and Workflow](#building-the-operations-and-workflow)
-- [Useful Links](#useful-links)
-- [Get in touch with us](#get-in-touch-with-us)
-
+:::info
+This article is part of the Web3 Grant Program [PR 719](https://github.com/w3f/Grants-Program/pull/719) deliverable.
+:::
 
 # Overview
 
-In the [Milestone 1 article](https://www.notion.so/kelp/milestone-1.md) we explained the core idea of Anagolay Network and its approach to the rights management, as well as defined the basics of Workflows and Operations. If you need a recap about Anagolay basics, we recommend going back to the [Milestone 1 blogpost](https://www.notion.so/kelp/milestone-1.md). 
+In the [Milestone 1 article](./milestone-1.md) we explained the core idea of Anagolay Network and its approach to the rights management, as well as defined the basics of Workflows and Operations. If you need a recap about Anagolay basics, we recommend going back to the [Milestone 1 blogpost](./milestone-1.md).
 
 Milestone 2 brings plenty of new stuff: WebSocket microservice, brand new UI for workflow building, two operations, a new publisher job and rust code generation for workflows, deterministic build of WASM artifacts and two demo applications.
+
+<!--truncate-->
 
 # New operations
 
@@ -49,11 +45,11 @@ The manifest looks like this:
 
 - `id`: `workflow_cidv1(data)`
 - `data`: the structure payload, namely:
-    - `name`: name of the Workflow transformed to `lowercaseWithUnderscore()`. [doc](https://ipfs.anagolay.network/ipfs/bafybeicjwe3dc7bg3fqwcwb535qqrjlldnxg5tk5iceyxg75fqvufcqpyu/workflows/types/struct.WorkflowData.html#structfield.name)
-    - `creators`: a list of identity identifiers, currently they are limited to substrate-based addresses. [doc](https://ipfs.anagolay.network/ipfs/bafybeicjwe3dc7bg3fqwcwb535qqrjlldnxg5tk5iceyxg75fqvufcqpyu/workflows/types/struct.WorkflowData.html#structfield.creators)
-    - `description`: a short description of the Workflow. [doc](https://ipfs.anagolay.network/ipfs/bafybeicjwe3dc7bg3fqwcwb535qqrjlldnxg5tk5iceyxg75fqvufcqpyu/workflows/types/struct.WorkflowData.html#structfield.description)
-    - `groups`: Tells which groups the Workflow belongs to. [doc](https://ipfs.anagolay.network/ipfs/bafybeicjwe3dc7bg3fqwcwb535qqrjlldnxg5tk5iceyxg75fqvufcqpyu/workflows/types/struct.WorkflowData.html#structfield.groups)
-    - `segments`: a list of [Segment](https://ipfs.anagolay.network/ipfs/bafybeicjwe3dc7bg3fqwcwb535qqrjlldnxg5tk5iceyxg75fqvufcqpyu/workflows/types/struct.WorkflowSegment.html) definitions
+  - `name`: name of the Workflow transformed to `lowercaseWithUnderscore()`. [doc](https://ipfs.anagolay.network/ipfs/bafybeicjwe3dc7bg3fqwcwb535qqrjlldnxg5tk5iceyxg75fqvufcqpyu/workflows/types/struct.WorkflowData.html#structfield.name)
+  - `creators`: a list of identity identifiers, currently they are limited to substrate-based addresses. [doc](https://ipfs.anagolay.network/ipfs/bafybeicjwe3dc7bg3fqwcwb535qqrjlldnxg5tk5iceyxg75fqvufcqpyu/workflows/types/struct.WorkflowData.html#structfield.creators)
+  - `description`: a short description of the Workflow. [doc](https://ipfs.anagolay.network/ipfs/bafybeicjwe3dc7bg3fqwcwb535qqrjlldnxg5tk5iceyxg75fqvufcqpyu/workflows/types/struct.WorkflowData.html#structfield.description)
+  - `groups`: Tells which groups the Workflow belongs to. [doc](https://ipfs.anagolay.network/ipfs/bafybeicjwe3dc7bg3fqwcwb535qqrjlldnxg5tk5iceyxg75fqvufcqpyu/workflows/types/struct.WorkflowData.html#structfield.groups)
+  - `segments`: a list of [Segment](https://ipfs.anagolay.network/ipfs/bafybeicjwe3dc7bg3fqwcwb535qqrjlldnxg5tk5iceyxg75fqvufcqpyu/workflows/types/struct.WorkflowSegment.html) definitions
 
 Most of the fields are self-explanatory and easy to understand. The `segments` need a little bit more explanation; they are the execution order. Every time when we start the Workflow, the first segment with `-1` in the input field gets called with the data we pass in. It will keep executing the same segment until it reaches the end, then it will either wait for the user input or exit because there are no more segments to run. What gets executed in the segment is the Operation source code (rust) which is compiled together with other Operations in the same segment.
 
@@ -68,7 +64,6 @@ The data flow from top to bottom: at the top, the user inputs data, and at the b
 
 ![PoCLO Workflow can also be represented by the Segment dependency tree.](https://ipfs.anagolay.network/ipfs/bafybeibxtaox5lnop27at67q5g6qej2o2fauw5pw4lmyvtmofysxy3pzni/connected-segments.jpg)
 
-
 It appears clear now that one possible order of execution would be: `1,2,0,4,3,5` - even though it's not the only possibility. This sequence is described in the Workflow manifest and is always exactly reproduced.
 
 ## WASM bindings
@@ -76,7 +71,6 @@ It appears clear now that one possible order of execution would be: `1,2,0,4,3,5
 Workflows have a WASM binding, just like Operations do. While possible, executing manually Operation after Operation through their WASM interface, in the order that satisfies their dependencies, serializing every output, and deserializing every input is not only cumbersome and inefficient but also repetitive and error-prone. This is why Workflows exist, reducing boilerplate, improving the developer experience, and better performance.
 
 > ℹ️ There is no WASM boundary crossing in executing operations of the same segment, and the Segment result is deserialized for the caller only at the end of the Workflow.
-> 
 
 The native Workflow interface and its WASM binding expose the following methods:
 
@@ -85,7 +79,7 @@ The native Workflow interface and its WASM binding expose the following methods:
 
 ## Execution
 
-It may help to think about a Workflow as an application of the [generator pattern](https://en.wikipedia.org/wiki/Generator_(computer_programming)). According to this definition, every call to `next()` returns an object with the following properties:
+It may help to think about a Workflow as an application of the [generator pattern](<https://en.wikipedia.org/wiki/Generator_(computer_programming)>). According to this definition, every call to `next()` returns an object with the following properties:
 
 - `done`: boolean that indicates if the Workflow execution has been completed
 - `output`: only available in the last Segment execution, when `done` is true since producing a result every call to `next()` implies a performance penalty
@@ -93,7 +87,6 @@ It may help to think about a Workflow as an application of the [generator patter
 - `totalTime`: performance measurement of the time taken to execute the Workflow up to the current Segment
 
 > ℹ️ In Rust, these fields are exposed as getters from the interface SegmentResult. In order to deal with the type variance in input and outputs, Rust makes use of type Any, whose reference can be downcast to the expected type.
-> 
 
 ![Code to execute the Workflow can be written in JavaScript (left) and in Rust (right). These examples are taken from the [Deliverable Support repo](https://github.com/anagolay/w3f-grant-support-repo/tree/project-idiyanale-phase1_milestone-2)](https://ipfs.anagolay.network/ipfs/bafybeibxtaox5lnop27at67q5g6qej2o2fauw5pw4lmyvtmofysxy3pzni/code-example.png)
 
@@ -125,12 +118,12 @@ The Workflow Version manifest, and as said above the Operation Version manifest 
 
 - `id` = `workflow_cidv1(data)`
 - `data`
-    - `entityId` — in this case, it's a Workflow ID; can be queried in the `workflow` pallet
-    - `parentId` — present only in case of a non-initial (improved) implementation
-    - `artifacts` — a collection of artifacts
-        - `artifactType` — check the [WorkflowArtifactType](https://gitlab.com/anagolay/anagolay/blob/05bed7ddadae4329f4915942e73fa755b092985a/pallets/workflows/src/types.rs#L117) for a full list of the artifact types
-        - `fileExtension` — indicates the extension of the file that will be downloaded
-        - `ipfsCid`— and IPFS CID artifact address
+  - `entityId` — in this case, it's a Workflow ID; can be queried in the `workflow` pallet
+  - `parentId` — present only in case of a non-initial (improved) implementation
+  - `artifacts` — a collection of artifacts
+    - `artifactType` — check the [WorkflowArtifactType](https://gitlab.com/anagolay/anagolay/blob/05bed7ddadae4329f4915942e73fa755b092985a/pallets/workflows/src/types.rs#L117) for a full list of the artifact types
+    - `fileExtension` — indicates the extension of the file that will be downloaded
+    - `ipfsCid`— and IPFS CID artifact address
 - `extra` — a key-value pair for adding extra fields that are not part of the data. In our case, it is the `createdAt` because recalculation of the CID is not possible in the verification state, since the time never stops, as far as we know it always goes forward.
 
 The manifest data contains the `entityId`, this makes sure that the association between an entity and its version is immutable and uniquely identifiable.
@@ -271,12 +264,11 @@ groups      = Generic, SYS
 
 Connect the operations like on the image then click save. Check the terminal you will see the saving the workflow to the chain. The output should be similar to this:
 
-![Workflow Compute CIDv1](https://bafybeie3b63h32hfodt546rwynpobsbejjrco43msr75mmjfqlrnx3sljm.ipfs.anagolay.network) 
-
+![Workflow Compute CIDv1](https://bafybeie3b63h32hfodt546rwynpobsbejjrco43msr75mmjfqlrnx3sljm.ipfs.anagolay.network)
 
 It's very important to note that all WASM artifacts are deterministic for a given manifest. The only one that it's not is the `git` artifact because the git commit messages contain the `created time` which breaks the deterministic build. This means that if you try to build the workflow with the above data on the same machine as we did ( this support repo ) you must get the same CIDs for WASM artifacts. Code assurance at its best!
 
-> ℹ️ *Note that the ALL artifacts will be the same in your build. This is the 100% source code and execution code assurance we are bringing to the proof verification and creation.*
+> ℹ️ _Note that the ALL artifacts will be the same in your build. This is the 100% source code and execution code assurance we are bringing to the proof verification and creation._
 
 # Useful Links
 
@@ -289,6 +281,7 @@ All Anagolay code is open source and can be found in the following repositories:
 - [Operation op_file](https://gitlab.com/anagolay/operations/op_file)
 - [Operation op_multihash](https://gitlab.com/anagolay/operations/op_multihash)
 - [Operation op_cid](https://gitlab.com/anagolay/operations/op_cid)
+
 # Get in touch with us
 
 Join us on [Discord](https://discord.gg/7tfSajRhaJ), [Twitter](https://twitter.com/AnagolayNet), or [Matrix](https://matrix.to/#/#anagolay-general:matrix.org) to learn more and get our updates.

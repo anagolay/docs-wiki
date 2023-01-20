@@ -1,14 +1,26 @@
-# Project Idiyanale phase 1 - W3F Milestone 1
+---
+title: Idiyanale P1 - Milestone 1
+description: Web 3 foundation open grant programme delivery article for Milestone 1
+authors: [daniel, adriano]
+tags:
+  - web-3-foundation
+  - idiyanale
+  - grant
+image: https://ipfs.anagolay.network/ipfs/bafybeih6hpvgetxd5uer6jv3ys3xtoyfrlk2x7okqmm6d4ci7dthigyvzm
+date: 2022-03-30
+---
 
-> <i class="fa fa-info-circle" aria-hidden="true"></i>  This article is part of the Web3 Grant Program [PR 719](https://github.com/w3f/Grants-Program/pull/719) deliverable. 
-
-<sub><sup>Written by [Adriano Dalpane](https://github.com/digitalillusion) and [Daniel Maricic](https://github.com/woss)</sup></sub>
+:::info
+This article is part of the Web3 Grant Program [PR 719](https://github.com/w3f/Grants-Program/pull/719) deliverable.
+:::
 
 # Overview
 
 Anagolay is a peer-to-peer network that stores records of Rights (Copyright, Licenses, and Ownership), Restrictions, and Proofs of any digital content. It empowers users to store, claim, sell, and rent their work with the correct transfer of Rights and usage of Licenses. Actual digital data is _never_ stored on the chain, only its cryptographic or perceptual proof. As such, the Proof acts as an identifier, verifiable by users who have access to the same data without disclosing it in the process.
 
-## **Why Rights are important to the distributed web?**
+<!--truncate-->
+
+## Why Rights are important to the distributed web?
 
 The most obvious example where this approach is a game-changer is the NFT marketplaces. Especially when it comes to the definition of uniqueness. NFT is considered to be unique, but it is not, the identifier is unique, not the content. It's possible to mint the same image as an NFT on different marketplaces ( [Kelp Digital Are NFTs as Unique as We Think?](https://www.youtube.com/watch?v=ntyZ1tCy9Is) ) and on some marketplaces, you can mint multiple times slightly modified versions of the same image. This alone states that there is currently no way to ensure uniqueness. What we are building is a way to determine the uniqueness of digital content. With Anagolay implemented, NFTs will become obsolete and either die out or evolve.
 
@@ -26,10 +38,10 @@ Anagolay associates several identifiers of authenticity (we call them Proofs) an
 
 Operations must be versatile and easy to integrate; this is why we are compiling them to WASM which can be used in almost any environment. The Operations are written in Rust with the intent of executing and including them natively in Rust projects with or without `nostd` capability. This wide spectrum of execution environments has great potential and multiple applications. To make it possible, it’s mandatory that all code is compliant with a common specification that facilitates the integration and deployment:
 
--   The Operation has an immutable manifest, which defines the interface used to interact with its inner implementation (inputs, output, configuration...). For the time being, newer versions of the same Operation must always comply with the initial manifest.
--   Manifest also allows declaring `nostd` capability; executing without the Rust standard library is desirable in several contexts, like in embedded systems, or in a blockchain that can be upgraded without a hard fork (more on the blockchain technology we use below).
--   There are WASM bindings to invoke the Operation from a javascript engine. All execution is asynchronous so that the caller is not blocked until the Operation produces its output
--   The output of an Operation may be transformed into an input of a subsequent Operation. To cross the WASM boundary, the previous output must be serialized to perform the subsequent invocation and then deserialized inside the subsequent Operation implementation. This process strives to be performant and we are using a near-to-memory (de)serializer called [bincode](https://github.com/bincode-org/bincode) to achieve the least performance loss. This allows Operations to be sandboxed and share no reference in memory between each other
+- The Operation has an immutable manifest, which defines the interface used to interact with its inner implementation (inputs, output, configuration...). For the time being, newer versions of the same Operation must always comply with the initial manifest.
+- Manifest also allows declaring `nostd` capability; executing without the Rust standard library is desirable in several contexts, like in embedded systems, or in a blockchain that can be upgraded without a hard fork (more on the blockchain technology we use below).
+- There are WASM bindings to invoke the Operation from a javascript engine. All execution is asynchronous so that the caller is not blocked until the Operation produces its output
+- The output of an Operation may be transformed into an input of a subsequent Operation. To cross the WASM boundary, the previous output must be serialized to perform the subsequent invocation and then deserialized inside the subsequent Operation implementation. This process strives to be performant and we are using a near-to-memory (de)serializer called [bincode](https://github.com/bincode-org/bincode) to achieve the least performance loss. This allows Operations to be sandboxed and share no reference in memory between each other
 
 ### Specification
 
@@ -39,17 +51,17 @@ Writing a custom Operation should be simple since they all follow the same patte
 
 While the describe function is producing the manifest data, this data along with a content identifier represents the Operation manifest which is stored on-chain. The manifest allows introspection of the Operation interface because it contains the following information:
 
--   `id`: `cid(data)`
--   `data`
-    -   `name`: a people-readable unique identifier, name of the Operation
-    -   `description`: a brief description of the Operation task objective
-    -   `inputs`: a collection of data type names defining the expected input parameters
-    -   `config`: a map where keys are names of configuration parameters and values are collections of strings representing allowed values
-    -   `groups`: a switch used to generate the Workflow segments
-    -   `output`: data type name defining the Operation output
-    -   `repository`: The fully qualified URL for the repository, this can be any public repo URL
-    -   `license`: short name of the license, like "Apache-2.0"
-    -   `nostd`: defines if the Operation execution in a `nostd` environment is supported
+- `id`: `cid(data)`
+- `data`
+  - `name`: a people-readable unique identifier, name of the Operation
+  - `description`: a brief description of the Operation task objective
+  - `inputs`: a collection of data type names defining the expected input parameters
+  - `config`: a map where keys are names of configuration parameters and values are collections of strings representing allowed values
+  - `groups`: a switch used to generate the Workflow segments
+  - `output`: data type name defining the Operation output
+  - `repository`: The fully qualified URL for the repository, this can be any public repo URL
+  - `license`: short name of the license, like "Apache-2.0"
+  - `nostd`: defines if the Operation execution in a `nostd` environment is supported
 
 As shown above, we use content identifiers to generate the id as a cryptographic hash of the data. Thanks to this approach we can confidently verify the immutability of such data at any moment.
 
@@ -57,8 +69,8 @@ As shown above, we use content identifiers to generate the id as a cryptographic
 
 The following bindings are available to be invoked not only natively but also from a javascript engine:
 
--   `describe()`: generates the data of the above shown manifest directly from the source code, in order to avoid discrepancies between the displayed manifest and the internal implementation
--   `execute()`: accepts the serialized inputs, the configuration and returns a javascript [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). Internally, it invokes the Operation business logic
+- `describe()`: generates the data of the above shown manifest directly from the source code, in order to avoid discrepancies between the displayed manifest and the internal implementation
+- `execute()`: accepts the serialized inputs, the configuration and returns a javascript [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). Internally, it invokes the Operation business logic
 
 ### Execution
 
@@ -72,8 +84,8 @@ In the next Milestone, taking advantage of this consistent interface, we will be
 
 Like many modern distributed systems, Anagolay uses a blockchain to keep the state of the events happening and to register entities created by peers. We’ve built our chain on top of [Substrate](https://substrate.io), which guarantees enough flexibility to develop our own solution and provides a robust, modular approach to blockchain development. We’ve implemented the following modules, called pallets in Substrate terminology:
 
--   `anagolay-support`: provides common functionalities like types definition and content identifiers computation.
--   `an-operations`: provides the extrinsic API to publish an Operation in its initial version. While at the moment no other feature is implemented, this pallet will cover the scope of managing and maintaining Operations.
+- `anagolay-support`: provides common functionalities like types definition and content identifiers computation.
+- `an-operations`: provides the extrinsic API to publish an Operation in its initial version. While at the moment no other feature is implemented, this pallet will cover the scope of managing and maintaining Operations.
 
 ### Versioning
 
@@ -81,25 +93,25 @@ Operation code, as all source code, evolves over time; to fix bugs and update de
 
 These are the required steps:
 
--   rehost the source code, the Operation artifacts, and the documentation on IPFS
--   produce the Operation manifests and its version
--   invoke the blockchain extrinsic with the manifests to store the new Operation
+- rehost the source code, the Operation artifacts, and the documentation on IPFS
+- produce the Operation manifests and its version
+- invoke the blockchain extrinsic with the manifests to store the new Operation
 
 The Operation Version manifest looks like this:
 
--   `id` = `cid(data)`
--   `data`
-    -   `operationId` — Operation ID where the manifest is located
-    -   `parentId` — present only in case of a non-initial (improved) implementation
-    -   `documentationId` — using our rehosting service, rehosts the generated documentation
-    -   `rehostedRepoId` — using our rehosting service, rehosts a specific REVISION
-    -   `packages` — a collection of packages as defined in the `[PackageType](https://github.com/anagolay/anagolay-chain/blob/main/pallets/operations/src/types.rs#L104)`
-        -   `{}` — ready to include the dependency in `Cargo.toml`
-            -   `packageType` — possible options are `CRATE`, `WASM`, `ESM`, `WEB`, `CJS`
-            -   `fileUrl` — this should be a compressed tar file ready for extraction (without`.git` subfolder) available from the IPFS or as a URN (potentially https://ipfs.anagolay.network/ipfs/bafy...)
-            -   `ipfsCid`— `bafy...`
-        -   ...
--   `extra` — a key-value pair for adding extra fields that are not part of the data. In our case, it is the `createdAt` because recalculation of the CID is not possible in verification state since the time never stops, it always goes forward.
+- `id` = `cid(data)`
+- `data`
+  - `operationId` — Operation ID where the manifest is located
+  - `parentId` — present only in case of a non-initial (improved) implementation
+  - `documentationId` — using our rehosting service, rehosts the generated documentation
+  - `rehostedRepoId` — using our rehosting service, rehosts a specific REVISION
+  - `packages` — a collection of packages as defined in the `[PackageType](https://github.com/anagolay/anagolay-chain/blob/main/pallets/operations/src/types.rs#L104)`
+    - `{}` — ready to include the dependency in `Cargo.toml`
+      - `packageType` — possible options are `CRATE`, `WASM`, `ESM`, `WEB`, `CJS`
+      - `fileUrl` — this should be a compressed tar file ready for extraction (without`.git` subfolder) available from the IPFS or as a URN (potentially https://ipfs.anagolay.network/ipfs/bafy...)
+      - `ipfsCid`— `bafy...`
+    - ...
+- `extra` — a key-value pair for adding extra fields that are not part of the data. In our case, it is the `createdAt` because recalculation of the CID is not possible in verification state since the time never stops, it always goes forward.
 
 Here is the real-world example for the `op-file` stored Version:
 
@@ -162,14 +174,14 @@ This micro-service duty is to rehost the source code, the Operation artifacts, a
 
 These are the steps of the publishing of an Operation:
 
--   clone the git repository indicated in the request
--   verify that the code is formatted according to our coding standards
--   rehost the cloned git repository on IPFS
--   generate the Operation manifest
--   build the Operation code and produce the Crate, WASM, and ESM artifacts
--   upload the artifacts on IPFS
--   generate the docs and upload them to IPFS
--   cleanup the working directory and return the CID of every rehosted content
+- clone the git repository indicated in the request
+- verify that the code is formatted according to our coding standards
+- rehost the cloned git repository on IPFS
+- generate the Operation manifest
+- build the Operation code and produce the Crate, WASM, and ESM artifacts
+- upload the artifacts on IPFS
+- generate the docs and upload them to IPFS
+- cleanup the working directory and return the CID of every rehosted content
 
 ## Anagolay CLI
 
@@ -229,8 +241,8 @@ Or you can just watch a recording of ~5min on AsciiCinema 😉 [![asciicast](htt
 
 The intent of this first milestone is to release an environment that “just works” so that anybody can get to run the prototype and experiment with it. Therefore we provide a VSCode devcontainer setup that will take care of launching the backends, along with the simple example of execution of _op_file_ directly from Rust. To sum up, two scenarios are covered for _op_file_:
 
--   execution
--   publishing
+- execution
+- publishing
 
 There is more information in the Playground [README.md](https://github.com/anagolay/w3f-grant-support-repo/blob/project-idiyanale-phase1-milestone-1/README.md) file than what’s provided here, be sure to check it out.
 
@@ -253,4 +265,3 @@ All Anagolay code is open source and can be found in the following repositories:
 Join us on [Discord](https://discord.gg/7tfSajRhaJ), [Twitter](https://twitter.com/AnagolayNet), or [Matrix](https://matrix.to/#/!FJvAuDoWRoMVuOFYwL:matrix.org?via=matrix.org) to learn more and get our updates.
 
 Want to join the team? See our [Careers page](http://bit.ly/Kelp_Careers).
-

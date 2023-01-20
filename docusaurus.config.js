@@ -6,10 +6,12 @@ const darkCodeTheme = require('prism-react-renderer/themes/dracula');
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: 'Anagolay and Kelp wiki and docs',
+  title: 'Anagolay and Kelp docs and Blog',
   tagline: 'All Anagolay and Kelp related documentation',
   url: 'https://anagolay.dev',
   baseUrl: '/',
+  baseUrlIssueBanner: true,
+
   onBrokenLinks: 'throw',
   onBrokenMarkdownLinks: 'warn',
   favicon: 'https://ipfs.anagolay.network/ipfs/QmQVnJYMMDwXo8MRpaMb998rV6bkYUX1brrpvCLwGVCzLS?filename=favicon.svg',
@@ -19,28 +21,75 @@ const config = {
     mermaid: true,
   },
   themes: ['@docusaurus/theme-mermaid'],
+  plugins: [
+    // @ts-ignore
+    require('./plugins/gitpod'),
+    [
+      'ideal-image',
+      /** @type {import('@docusaurus/plugin-ideal-image').PluginOptions} */
+      ({
+        quality: 70,
+        max: 1030,
+        min: 640,
+        steps: 2,
+        // Use false to debug, but it incurs huge perf costs
+        disableInDev: true,
+      }),
+    ],
+  ],
   presets: [
     [
-      '@docusaurus/preset-classic',
+      'classic',
       /** @type {import('@docusaurus/preset-classic').Options} */
       ({
+        debug: true, // force debug plugin usage
+
         docs: {
-          sidebarPath: require.resolve('./sidebars.js'),
+          // sidebarPath: require.resolve('./sidebars.js'),
+          path: 'docs',
+          sidebarPath: 'sidebars.js',
+          showLastUpdateAuthor: true,
+          showLastUpdateTime: true,
         },
-        blog: false,
+        blog: {
+          path: 'blog',
+          feedOptions: {
+            type: 'all',
+            copyright: `Copyright © ${new Date().getFullYear()} Anagolay Network`,
+          },
+          blogTitle: 'Anagolay Blog',
+          blogDescription: 'Anagolay and Kelp blog, our place to share stuff with you',
+          blogSidebarTitle: 'All posts',
+          routeBasePath: '/blog',
+          include: ['**/*.{md,mdx}'],
+          exclude: ['**/_*.{js,jsx,ts,tsx,md,mdx}', '**/_*/**', '**/*.test.{js,jsx,ts,tsx}', '**/__tests__/**'],
+          postsPerPage: 10,
+          // blogListComponent: '@theme/BlogListPage',
+          // blogPostComponent: '@theme/BlogPostPage',
+          // blogTagsListComponent: '@theme/BlogTagsListPage',
+          // blogTagsPostsComponent: '@theme/BlogTagsPostsPage',
+          // rehypePlugins: [],
+          // beforeDefaultRemarkPlugins: [],
+          // beforeDefaultRehypePlugins: [],
+          truncateMarker: /<!--\s*(truncate)\s*-->/,
+          showReadingTime: true,
+        },
         theme: {
           customCss: [require.resolve('./src/css/custom.css')],
         },
         pages: {},
+        sitemap: {
+          // Note: /tests/docs already has noIndex: true
+          ignorePatterns: ['/tests/{blog,pages}/**'],
+        },
       }),
     ],
   ],
-  // @ts-ignore
-  plugins: [require('./plugins/gitpod')],
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
       navbar: {
+        hideOnScroll: true,
         title: 'Anagolay+Kelp=😻',
         logo: {
           alt: 'Anagolay+kelp logo',
@@ -56,6 +105,11 @@ const config = {
             docId: 'README',
             position: 'left',
             label: 'Docs',
+          },
+          {
+            to: 'blog',
+            position: 'left',
+            label: 'Blog',
           },
 
           {
@@ -97,7 +151,7 @@ const config = {
               {
                 label: 'Anagolay Explanation Deck',
                 position: 'right',
-                href: 'https://bit.ly/Anagolay_Deck_202209',
+                href: 'https://bit.ly/Anagolay_deck2023Q1',
               },
             ],
           },
@@ -128,6 +182,10 @@ const config = {
               {
                 label: 'Matrix',
                 href: 'https://matrix.to/#/#anagolay-general:matrix.org',
+              },
+              {
+                label: 'Anagolay on Mastodon',
+                href: 'https://mastodon.social/@anagolay',
               },
               {
                 label: 'Anagolay Twitter',

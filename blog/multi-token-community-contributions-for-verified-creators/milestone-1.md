@@ -1,12 +1,35 @@
-![Verification blog post header](https://ipfs.anagolay.network/ipfs/QmQEcxA3Eu2sA84HFAnL7y1UKa7RJRQvdS264J1NZRaVdP?filename=verfication_header_image.png)
+---
+title: Verification - Milestone 1
+description: Within the scope of this proposal, we are creating a transparent and trusted process for verifying public internet identities that will enable content creators and open-source developers to monetize the support from their communities without relying on a centralized solution.
+authors: [daniel]
+tags:
+  - web-3-foundation
+  - idiyanale
+  - grant
+  - community support
+  - verification
 
-PR for the deliverable - [https://github.com/w3f/Grant-Milestone-Delivery/pull/636](https://github.com/w3f/Grant-Milestone-Delivery/pull/636)
+image: https://ipfs.anagolay.network/ipfs/QmQEcxA3Eu2sA84HFAnL7y1UKa7RJRQvdS264J1NZRaVdP?filename=verfication_header_image.png
+date: 2022-12-12
+---
+
+![Verification blog post header](https://ipfs.anagolay.network/ipfs/QmQEcxA3Eu2sA84HFAnL7y1UKa7RJRQvdS264J1NZRaVdP?filename=verfication_header_image.png)
 
 We are proud to say that we have completed and delivered Milestone 1 of the recent [Anagolay proposal](https://github.com/w3f/Grants-Program/blob/master/applications/anagolay-project-idiyanale-multi-token-community-contributions-for-verified-creators.md) under the Web3 Foundation Grant Program. - a yet another building block in the **infrastructure for the future creative economy.**
 
 Within the scope of this proposal, we are creating a **transparent and trusted process** for verifying public internet identities that will enable **content creators and open-source developers to monetize the support from their communities** without relying on a centralized solution.
 
-# Verification pallet
+<!--truncate-->
+
+:::info
+This article is part of the Web3 Grant Program [PR 636](https://github.com/w3f/Grants-Program/pull/636) deliverable.
+:::
+
+:::tip
+Developer docs for verification pallet are [here](/docs/anagolay/verification/)
+:::
+
+## Verification pallet
 
 Public online identity verification is the core of the trust layer for any internet user. Therefore content creators willing to opt-in to Anagolay´s subscription and tipping functionality start by verifying their online identities a.k.a channels. With this milestone we have implemented verification strategies for domain and subdomain verifications. Next up are social accounts (Mastodon, Twitter, YouTube) verifications and repository verifications for open source projects.
 
@@ -14,13 +37,13 @@ This Milestone contains the `verification` pallet that we have licensed under th
 
 To learn more on verification pallet see the [original Anagolay proposal](https://github.com/w3f/Grants-Program/blob/master/applications/anagolay-project-idiyanale-multi-token-community-contributions-for-verified-creators.md#pallet-verification)
 
-# Ecosystem relevance
+## Ecosystem relevance
 
 The use case we work on expands the Polkadot and Kusama ecosystem to the whole new communities of creators previously using platforms like Patreon (content creators) and OpenCollective (open-source projects) and provides them with a sound decentralized alternative.
 
 Which means now content creators can have multiple revenue streams, circumventing vendor locking by a platform where they built their following. No signup or registration needed to get started, just a good old substrate account that you probably already use in multiple networks.
 
-# Next steps
+## Next steps
 
 In the next milestone we´ll build `Tipping pallet` that will enable tips to verified creators in various Dotsama ecosystem tokens. [This pallet](https://github.com/w3f/Grants-Program/blob/master/applications/anagolay-project-idiyanale-multi-token-community-contributions-for-verified-creators.md#pallet-tipping), together with the Anagolay Extension, can be also used to support open-source projects per user and per repository. To prevent the misuse of the pallet and to make sure that the correct people are supported, the tipping pallet deigned to depend on the `verification` pallet to get the proofs of the domain, username or repository verification, and `statements` pallet for the ownership.
 
@@ -32,7 +55,7 @@ To learn more about [Anagolay.Network](https://anagolay.network/) join our [K
 
 ---
 
-**About**
+## About
 
 Anagolay is a next-gen framework for decentralized rights management. We create workflows, transparent and deterministic in nature, for generation & validation of proofs; stating and management of rights (like Copyright and Ownership).
 
