@@ -1,5 +1,5 @@
 ---
-title: Javascript
+title: Typescript
 tags:
   - javascript
   - SDK
@@ -8,14 +8,14 @@ tags:
   - websocket
 ---
 
-| Name       | Value                                       |
-| ---------- | ------------------------------------------- |
-| Repository | https://github.com/anagolay/anagolay-js-sdk |
+| Name       | Value                                                                 |
+| ---------- | --------------------------------------------------------------------- |
+| Repository | https://github.com/anagolay/anagolay-js-sdk                           |
+| License    | [AGPL](https://github.com/anagolay/anagolay-js-sdk/blob/main/LICENSE) |
 
 [![pipeline status](https://gitlab.com/anagolay/anagolay-js/badges/main/pipeline.svg)](https://gitlab.com/anagolay/anagolay-js/-/commits/main)
-[![coverage report](https://gitlab.com/anagolay/anagolay-js/badges/main/coverage.svg?job=test-and-build)](https://gitlab.com/anagolay/anagolay-js/-/commits/main)
 
-![Anagolay SDK banner](https://macula.kelp.digital/ipfs/bafybeih6hpvgetxd5uer6jv3ys3xtoyfrlk2x7okqmm6d4ci7dthigyvzm)
+![Anagolay SDK banner](https://bafybeih6hpvgetxd5uer6jv3ys3xtoyfrlk2x7okqmm6d4ci7dthigyvzm.ipfs.anagolay.network)
 
 ## Anagolay Network JS/TS SDK for lazy devs 👩‍💻🚀👨‍💻
 
@@ -28,7 +28,7 @@ This is the monorepo for ALL Anagolay packages. This includes the following list
 
 ## Development
 
-We are using VSCode as our main IDE and for that reason we are including the recommended extensions and settings that will help you get started.
+We are using VSCode as our main IDE and for that reason, we are including the recommended extensions and settings that will help you get started.
 
 The structure is following:
 

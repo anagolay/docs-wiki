@@ -30,9 +30,10 @@ const sidebars = {
       items: [
         'anagolay/operation',
         'anagolay/proof-of-existence',
-        'anagolay/workflow',
         'anagolay/statement',
+        'anagolay/tipping',
         'anagolay/verification',
+        'anagolay/workflow',
       ],
     },
     {
@@ -60,6 +61,12 @@ const sidebars = {
           type: 'category',
           label: 'SDKs',
           items: ['anagolay/js-sdk/README'],
+        },
+
+        {
+          type: 'doc',
+          label: 'Web Extension / Wallet',
+          id: 'anagolay/extension/README',
         },
       ],
     },
