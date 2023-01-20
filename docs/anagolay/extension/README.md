@@ -1,3 +1,17 @@
+---
+title: Anagolay Web Extension
+description: Anagolay Extension has few unique features that no other extension in Dotsama eco-system has.
+tags:
+  - tipping
+  - community_support
+  - anagolay
+  - verification
+  - ownership
+  - account
+  - extension
+  - chrome
+---
+
 # Another wallet?
 
 :::tip

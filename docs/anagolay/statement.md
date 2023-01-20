@@ -8,6 +8,8 @@ tags:
   - wasm
   - rust
   - nostd
+  - ownership
+  - copyright
 ---
 
 | Name       | Value                                                                   |
