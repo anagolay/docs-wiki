@@ -55,7 +55,7 @@ const config = {
             type: 'doc',
             docId: 'README',
             position: 'left',
-            label: 'What is Anagolay?',
+            label: 'Docs',
           },
 
           {

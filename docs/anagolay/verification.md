@@ -11,11 +11,12 @@ tags:
   - social proofs
 ---
 
-| Name             | Value                                                                     |
-| ---------------- | ------------------------------------------------------------------------- |
-| Repository       | https://github.com/anagolay/anagolay-chain/tree/main/pallets/verification |
-| Pallet           | Yes                                                                       |
-| Registration Fee | On Idiyanale is 1 IDI                                                     |
+| Name             | Value                                                                                        |
+| ---------------- | -------------------------------------------------------------------------------------------- |
+| Repository       | https://github.com/anagolay/anagolay-chain/tree/main/pallets/verification                    |
+| Pallet           | Yes                                                                                          |
+| License          | [Apache2](https://github.com/anagolay/anagolay-chain/blob/main/pallets/verification/LICENSE) |
+| Registration Fee | `1 IDI`                                                                                      |
 
 # Verification
 
@@ -85,7 +86,7 @@ sequenceDiagram
   deactivate OnChain
 ```
 
-**Configuration**
+## Configuration
 
 The runtime need to configure the verification pallet as follows:
 
@@ -131,11 +132,11 @@ where
 
 ```
 
-**Storage**
+## Storage
 
 - `VerificationRequestByAccountIdVerificationContext` provides the `VerificationRequest`s indexed by their holder `AccountId` and `VerificationContext`
 
-**Types**
+## Types
 
 - `Bytes` is an alias for `BoundedVec<u8, Get<u32>>`
 - `DomainVerificationContext` is an enumeration providing the switch to verify (full URL + breakdown) and implements the `VerificationContext` trait
@@ -162,13 +163,13 @@ where
   - `key`: a `Bytes` field containing a challenge string. This is in complete control of the invoked Strategy
   - `id`: an `Option<Bytes>` the feedback from the holder pointing at the exact place where the verification should happen (TweetId, etc…)
 
-**Events**
+## Events
 
 - `VerificationRequested(AccountId, VerificationRequest)` produced upon newly requested verification to communicate to the holder the key to use for the agreed action or that the verification is ongoing
 - `VerificationSuccessful(AccountId, VerificationRequest)` produced upon successful verification
 - `VerificationFailed(AccountId, AccountId, VerificationRequest, Bytes)` produced upon failed verification, intended to be received by both the verifier and the holder, also provides a textual explaination of what went wrong
 
-**Errors**
+## Errors
 
 - `VerificationAlreadyIssued` whether the `VerificationContext` is submitted twice, no matter the `VerificationStatus`
 - `CannotReserveRegistrationFee` the holder can't afford to reserve the amount requested for the verification registration fee
@@ -178,7 +179,7 @@ where
 - `OffChainVerificationError` the off-chain worker encountered an error while attempting verification
 - `InvalidVerificationStatus` some processing was attempted on a ['VerificationRequest`] which has an inappropriate status
 
-**Extrinsics**
+## Extrinsic
 
 1. `request_verification()` accepts a `VerificationContext` and a `VerificationAction` and produces the verification key. A `VerificationRequest` is initialized, iterating through all known `VerificationStrategy` in order to find the one that supports thegiven context and action and calling its `new_request()` method. The holder reserves a certain amount as a registration fee and the `VerificationRequest` is stored in `VerificationRequestByAccountIdAndVerificationContext ` with the status `Waiting`, as a `VerificationRequested` event is emitted.
 2. `perform_verification()` accepts a `VerificationRequest` and signals that the holder has taken the appropriate action in order for the verification to succeed. The respective `VerificationRequest` from `VerificationRequestByAccountIdAndVerificationContext` is stored in the off-chain worker indexing database with the status `Pending`. As soon as the off-chain worker runs, it finds the pending request in the off-chain worker indexing database and instantiates the required strategy to perform the verification, which depends on the specific implementation. At this point, an unsigned local transaction is submitted to `store_verification()`, passing the `VerificationStatus`.
@@ -186,14 +187,24 @@ where
 
 ## Strategies
 
-**DNSVerificationStrategy**
+### DNSVerificationStrategy
 
-_Contexts:_ `UrlForDomain`, `UrlForDomainWithSubdomain`
+_Contexts:_
 
-_Actions:_ `DnsTxtRecord`
+`UrlForDomain`, `UrlForDomainWithSubdomain`
 
-_Key generation:_ CID v1 of the concatenation between domain, subdomain and holder obtained through an Anagolay workflow
+_Actions:_
 
-_Verification_ This strategy depends on setting the correct TXT record that is checked in an off-chain worker using the HTTP call to a DoH (DNS over HTTPS) service at the moment the verification is performed, so the TXT record must be in place for verification to succeed.
+`DnsTxtRecord`
+
+_Key generation:_
+
+A string where the value is concatenation of the context values.
+
+Example: `anagolay-domain-verification=WfCid([context].join())`
+
+_Verification_
+
+This strategy depends on setting the correct TXT record that is checked in an off-chain worker using the HTTP call to a DoH (DNS over HTTPS) service at the moment the verification is performed, so the TXT record must be in place for verification to succeed.
 The DNS resolve provider used is https://cloudflare-dns.com/dns-query. A request to retrieve all TXT records is submitted, and the json response is parsed according to the [Cloudflare API docs](https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/make-api-requests/dns-json/). The API invocation may fail or timeout due to network conditions and can be retried in such case.
 The verification key obtained from the API is wrapped in quotes ("), so the strategy take care of unwrapping the key in order to compare it with the one contained in the `VerificationRequest`.
