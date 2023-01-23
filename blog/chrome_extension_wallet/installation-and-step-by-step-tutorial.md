@@ -192,9 +192,11 @@ We are using a self-hosted instance of error-collecting software called the [sen
 
 ---
 
-## Video tutorial
+## Video tutorials
 
-<iframe width="100%" height="415" src="https://www.youtube.com/embed/uySt392C6TE" title="Intro to Anagolay Wallet" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen={true}></iframe>
+<iframe width="100%" height="415" src="https://www.youtube.com/embed/uySt392C6TE" title="Intro to Anagolay Wallet" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen={true}></iframe>
+
+<iframe width="100%" height="415" src="https://www.youtube.com/embed/dxLi97Nv-KY" title="Enable Tipping in Anagolay App" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen={true}></iframe>
 
 ---
 
