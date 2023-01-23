@@ -39,7 +39,9 @@ Since Google is still reviewing the extension, you won't find it in the Google s
 
 ### Download & Extract
 
-Download the extension from IPFS using [this link](https://ipfs.anagolay.network/ipfs/bafybeihiz55m6p2ksxhh5jdj2hpqfeohpltiwsg5ud6wk25cslorsq3y4q?filename=anagolay-extension_0.1.0.zip) 2. Save it to the hard drive 3. Extract it to the desired location.
+1. Download the extension from IPFS using [this link](https://ipfs.anagolay.network/ipfs/bafybeihiz55m6p2ksxhh5jdj2hpqfeohpltiwsg5ud6wk25cslorsq3y4q?filename=anagolay-extension_0.1.0.zip
+2. Save it to the hard drive
+3. Extract it to the desired location.
 
 ![Extract the zip file](./assets/Untitled.png)
 Extract the zip file
