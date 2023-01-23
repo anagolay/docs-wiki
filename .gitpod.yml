@@ -1,6 +1,6 @@
 image: docker.io/woss/gitpod-workspace:gitpod_workspace-full_2022-05-08-14-31-53
 tasks:
-  - init: pnpm i
+  - init: git lfs pull && pnpm i
     command: pnpm dev
 
 ports:
