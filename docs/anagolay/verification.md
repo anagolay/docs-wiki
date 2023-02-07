@@ -135,8 +135,8 @@ where
 
 ## Off-chain security
 
-Since the off-chain worker submits unsigned transactions with signed payload, a local account using the verification pallet account key type (`ver!`) must be inserted into production environment either through chain specification or through other means of invoking the extrinsics, like polkadot-js app. 
-Local account must be whitelisted as only reliable signer, so a good choice is to use a validator (or collator) account. In the example below Alice account is inserted in the keystore in order to sign verification pallet unsigned transactions. 
+Since the off-chain worker submits unsigned transactions with signed payload, a local account using the verification pallet account key type (`ver!`) must be inserted into production environment either through chain specification or through other means of invoking the extrinsics, like polkadot-js app.
+Local account must be whitelisted as only reliable signer, so a good choice is to use a validator (or collator) account. In the example below Alice account is inserted in the keystore in order to sign verification pallet unsigned transactions.
 For more information, refer to the [off-chain worker how-to guide](https://docs.substrate.io/reference/how-to-guides/offchain-workers/offchain-transactions/#give-you-pallet-the-ability-to-make-transactions).
 
 ```sh
