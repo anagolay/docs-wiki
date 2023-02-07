@@ -6,7 +6,7 @@ const darkCodeTheme = require('prism-react-renderer/themes/dracula');
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: 'Anagolay and Kelp docs and Blog',
+  title: 'Anagolay and Kelp docs',
   tagline: 'All Anagolay and Kelp related documentation',
   url: 'https://anagolay.dev',
   baseUrl: '/',
