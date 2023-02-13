@@ -230,6 +230,24 @@ const config = {
         darkTheme: darkCodeTheme,
         additionalLanguages: ['rust'],
       },
+      algolia: {
+        // The application ID provided by Algolia
+        appId: 'WN1M3JBJTT',
+
+        // Public API key: it is safe to commit it
+        apiKey: '5d7ab70b7e5b236090387b5efbca7879',
+
+        indexName: 'anagolay',
+
+        // Optional: see doc section below
+        contextualSearch: true,
+
+        // Optional: Algolia search parameters
+        searchParameters: {},
+
+        // Optional: path for search page that enabled by default (`false` to disable it)
+        // searchPagePath: 'search',
+      },
     }),
 };
 
