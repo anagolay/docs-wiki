@@ -9,7 +9,7 @@ tags:
   - tutorial
   - step-by-step
 image: ./assets/intro-wallet-header.png
-date: 20223-01-23
+date: 2023-01-23
 ---
 
 ![intro header](./assets/intro-wallet-header.png)
