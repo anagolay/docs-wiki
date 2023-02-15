@@ -39,7 +39,7 @@ This didn’t, however, resonate with the community and investors as well as we 
 
 Instead of explaining the future potential at scale, we’ve decided to focus on finding an immediate showcase. Something rather simple - but immediately useful.
 
-Then it hit us, one of the most important features of the current creator's age is being underused and monopolized. That is`tipping`, or some call it `creator support` and `subscription management`. We see a big rise in centralized solutions for both off-platform (Patreon) and on-platform monetization (Twitch, YouTube, Insta, Tiktok, etc.). Generally, only a small percentage of creators can make substantial profits from these. To succeed in the monetization game, you need to juggle multiple platforms & tools and be a full-time community builder on top of doing creative work. Most _original_ creators do not have what it takes - time or sufficient incentive to play these games - so the content they create is either monetized by others or never sees the light of day.
+Then it hit us, one of the most important features of the current creator's age is being underused and monopolized. That is `tipping`, or some call it `creator support` and `subscription management`. We see a big rise in centralized solutions for both off-platform (Patreon) and on-platform monetization (Twitch, YouTube, Insta, Tiktok, etc.). Generally, only a small percentage of creators can make substantial profits from these. To succeed in the monetization game, you need to juggle multiple platforms & tools and be a full-time community builder on top of doing creative work. Most _original_ creators do not have what it takes - time or sufficient incentive to play these games - so the content they create is either monetized by others or never sees the light of day.
 
 We believe monetizing and supporting creative work should be simpler and equally accessible for everyone. So we decided to build a solution on top of our Rights Management to make this possible. The solution creators can use in addition to the monetization that they get through centralized platforms. It’s not exclusive; it just makes things simpler. Streamlining the process for everyone.
 
@@ -49,7 +49,7 @@ This document is split into three sections, each corresponding to a top-level pr
 
 ## Anagolay
 
-[Anagolay Framework](https://anagolay.network/) was our key focus throughout 2022 and took a huge leap from an early concept to a well-defined defined set of ideas and implementations, which are outlined in the [whitepaper](https://bit.ly/Anagolay_WhitePaper_wip) and documented on [anagolay.dev](/).
+[Anagolay Framework](https://anagolay.network/) was our key focus throughout 2022 and took a huge leap from an early concept to a well-defined set of ideas and implementations, which are outlined in the [whitepaper](https://bit.ly/Anagolay_WhitePaper_wip) and documented on [anagolay.dev](/).
 
 ### Grants and Programs
 
@@ -111,7 +111,7 @@ Our runtime should be:
 - self-sufficient
 - energy-efficient
 
-For every pallet and functionality we design and implement, we try to keep to the 4 points from above.
+For every pallet and functionality we design and implement, we try to keep the 4 points from above.
 
 The Pallets available today:
 
@@ -226,7 +226,7 @@ Components:
 - server — service that runs in cloud containing the keys
 - phone app — native application that holds your private keys and knows how to sign with GPG and Substrate
 
-We still believe the `rights management layer`is of utmost importance and a necessary base feature for all web3 and metaverse platforms and projects. Yet 2022 taught us that we need to focus on the smaller challenges, go step by step, rolling out features that can be launched immediately and start bringing value for digital creators right away.
+We still believe the `rights management layer` is of utmost importance and a necessary base feature for all web3 and metaverse platforms and projects. Yet 2022 taught us that we need to focus on the smaller challenges, go step by step, rolling out features that can be launched immediately and start bringing value for digital creators right away.
 
 Anagolay [browser extension](#chrome-extension-wallet), [Macula](#macula), [Remote Signer](#remote-signer) and the rest of the components built in 2022 are all critical pieces of the puzzle, that we’ll keep putting together over the course of 2023.
 
