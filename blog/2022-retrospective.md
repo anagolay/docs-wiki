@@ -9,9 +9,11 @@ tags:
   - waat
   - macula
   - remote-signer
-image: https://ipfs.anagolay.network/ipfs/bafybeih6hpvgetxd5uer6jv3ys3xtoyfrlk2x7okqmm6d4ci7dthigyvzm
+image: https://files.kelp.digital/kelp-digital-assets/anagolay-network/blog/assets/Anagolay_Blog_Retrospective2022.jpg
 date: 2023-02-14
 ---
+
+![2022 retro banner](https://files.kelp.digital/kelp-digital-assets/anagolay-network/blog/assets/Anagolay_Blog_Retrospective2022.jpg)
 
 What have we done in 2022? In two words, **A LOT!**
 
