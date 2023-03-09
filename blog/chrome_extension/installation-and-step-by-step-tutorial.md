@@ -1,5 +1,5 @@
 ---
-title: Intro to Anagolay Wallet
+title: Intro to Anagolay Browser Extension
 description: Anagolay Web Extension - Tipping to Verified Domains step-by-step guide
 authors: [elena, daniel]
 tags:
@@ -8,11 +8,11 @@ tags:
   - chromium
   - tutorial
   - step-by-step
-image: ./assets/intro-wallet-header.png
+image: ./assets/intro-extension-header.png
 date: 2023-01-23
 ---
 
-![intro header](./assets/intro-wallet-header.png)
+![intro header](./assets/intro-extension-header.png)
 
 With Anagolay, any verified online identity, like a web domain, Twitter handler, YouTube or GitHub account, or any Mastodon federated identity, can be used to send and receive funds: as community contributions to support a **verified** creator or a particular project.
 
@@ -196,7 +196,7 @@ We are using a self-hosted instance of error-collecting software called the [sen
 
 ## Video tutorials
 
-<iframe width="100%" height="415" src="https://www.youtube.com/embed/uySt392C6TE" title="Intro to Anagolay Wallet" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen={true}></iframe>
+<iframe width="100%" height="415" src="https://www.youtube.com/embed/uySt392C6TE" title="Intro to Anagolay Browser Extension" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen={true}></iframe>
 
 <iframe width="100%" height="415" src="https://www.youtube.com/embed/dxLi97Nv-KY" title="Enable Tipping in Anagolay App" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen={true}></iframe>
 

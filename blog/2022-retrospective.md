@@ -96,7 +96,7 @@ Today with Anagolay Extension, you can:
 - import existing substrate-based accounts and receive tokens
 - feel good after 🙂
 
-To start with the extension, check out the [Intro to Anagolay Wallet tutorial ](./chrome_extension_wallet/installation-and-step-by-step-tutorial.md)
+To start with the extension, check out the [Intro to Anagolay Wallet tutorial ](./chrome_extension/installation-and-step-by-step-tutorial.md)
 
 ### Runtime Node
 
